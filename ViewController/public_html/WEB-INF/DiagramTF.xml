@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <task-flow-definition id="DiagramTF">
+    <default-activity>setJson</default-activity>
+    <data-control-scope>
+      <isolated/>
+    </data-control-scope>
+    <input-parameter-definition id="__1">
+      <name>jscon</name>
+      <value>#{pageFlowScope.jscon}</value>
+      <class>java,lang.String</class>
+    </input-parameter-definition>
+    <managed-bean id="__2">
+      <managed-bean-name>ProdStatesBean</managed-bean-name>
+      <managed-bean-class>ProdStatesBean</managed-bean-class>
+      <managed-bean-scope>pageFlow</managed-bean-scope>
+    </managed-bean>
+    <view id="DiagramJSFF">
+      <page>/DiagramJSFF.jsff</page>
+    </view>
+    <method-call id="setJson">
+      <method>#{pageFlowScope.ProdStatesBean.setJson}</method>
+      <outcome>
+        <fixed-outcome>go</fixed-outcome>
+      </outcome>
+    </method-call>
+    <control-flow-rule id="__3">
+      <from-activity-id>setJson</from-activity-id>
+      <control-flow-case id="__4">
+        <from-outcome>go</from-outcome>
+        <to-activity-id>DiagramJSFF</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <use-page-fragments/>
+  </task-flow-definition>
+</adfc-config>

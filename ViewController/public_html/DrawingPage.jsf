@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE html>
+<f:view xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+    <af:document title="DrawingPage.jsf" id="d1">
+        <af:form id="f1">
+        <af:resource type="javascript">
+  <![CDATA[
+    var canvas, ctx;
+    var startX, startY;
+    var isDrawing = false;
+
+    function initCanvas() {
+      canvas = document.getElementById("myCanvas");
+      ctx = canvas.getContext("2d");
+
+      canvas.onmousedown = function(e) {
+        isDrawing = true;
+        const rect = canvas.getBoundingClientRect();
+        startX = e.clientX - rect.left;
+        startY = e.clientY - rect.top;
+      };
+
+      canvas.onmouseup = function(e) {
+        if (!isDrawing) return;
+        isDrawing = false;
+        const rect = canvas.getBoundingClientRect();
+        const endX = e.clientX - rect.left;
+        const endY = e.clientY - rect.top;
+        drawArrow(startX, startY, endX, endY);
+        
+        // Send to ADF backing bean
+        var payload = {
+          startX: startX,
+          startY: startY,
+          endX: endX,
+          endY: endY
+        };
+        AdfCustomEvent.queue(canvas, "arrowDrawn", payload, true);
+      };
+    }
+
+    function drawArrow(fromx, fromy, tox, toy) {
+      const headlen = 10;
+      const dx = tox - fromx;
+      const dy = toy - fromy;
+      const angle = Math.atan2(dy, dx);
+
+      ctx.beginPath();
+      ctx.moveTo(fromx, fromy);
+      ctx.lineTo(tox, toy);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(tox, toy);
+      ctx.lineTo(tox - headlen * Math.cos(angle - Math.PI / 6), toy - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(tox - headlen * Math.cos(angle + Math.PI / 6), toy - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.lineTo(tox, toy);
+      ctx.lineTo(tox - headlen * Math.cos(angle - Math.PI / 6), toy - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.fill();
+    }
+
+    window.onload = initCanvas;
+  ]]>
+</af:resource>
+
+<!-- Canvas wrapped in ADF component to bind Java -->
+<af:panelGroupLayout layout="scroll">
+  <af:inlineFrame id="canvasFrame" styleClass="canvasWrapper">
+    <canvas id="myCanvas" width="800" height="400" style="border: 1px solid #aaa;"
+            onclick="return false;">
+      Your browser does not support the HTML5 canvas.
+    </canvas>
+  </af:inlineFrame>
+
+  <!-- Custom Event Listener -->
+  <af:clientListener method="initCanvas" type="load"/>
+  <af:serverListener type="arrowDrawn" method="#{myBean.onArrowDrawn}"/>
+</af:panelGroupLayout></af:form>
+    </af:document>
+</f:view>

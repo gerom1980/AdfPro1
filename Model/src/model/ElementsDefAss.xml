@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<!DOCTYPE Association SYSTEM "jbo_03_01.dtd">
+<!---->
+<Association
+  xmlns="http://xmlns.oracle.com/bc4j"
+  Name="ElementsDefAss"
+  Version="12.2.1.22.48"
+  InheritPersonalization="merge">
+  <DesignTime>
+    <Attr Name="_isCodegen" Value="true"/>
+  </DesignTime>
+  <AssociationEnd
+    Name="PROD_CONFIG"
+    Cardinality="1"
+    Source="true"
+    Owner="model.PROD_CONFIG"
+    ViewObject="model.PROD_CONFIGView"
+    LockLevel="NONE">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_aggregation" Value="0"/>
+      <Attr Name="_finderName" Value="PROD_CONFIG"/>
+      <Attr Name="_foreignKey" Value="model.PROD_CONFIG.ProdConfigPk"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.PROD_CONFIG.Id"/>
+    </AttrArray>
+  </AssociationEnd>
+  <AssociationEnd
+    Name="ELEMENTS_DEF"
+    Cardinality="-1"
+    Owner="model.ELEMENTS_DEF"
+    ViewObject="model.ELEMENTS_DEFView">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_aggregation" Value="0"/>
+      <Attr Name="_finderName" Value="ELEMENTS_DEF"/>
+      <Attr Name="_foreignKey" Value="model.ELEMENTS_DEF.fk_ELEMENTS_DEF"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.ELEMENTS_DEF.FormId"/>
+    </AttrArray>
+  </AssociationEnd>
+</Association>

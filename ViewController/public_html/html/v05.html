@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Drawflow v3 - Metallic Look (Zoom-Fixed Labels)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/drawflow/dist/drawflow.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+    #left {
+      flex: 3;
+      display: flex;
+      flex-direction: column;
+    }
+    #toolbar {
+      background: linear-gradient(#444, #222);
+      color: white;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    }
+    #toolbar button {
+      background: linear-gradient(#666, #333);
+      color: white;
+      border: 1px solid #888;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 6px;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.3),
+                  0 2px 5px rgba(0,0,0,0.7);
+      transition: 0.2s;
+    }
+    #toolbar button:hover {
+      background: linear-gradient(#888, #444);
+      transform: translateY(-2px);
+    }
+    #drawflow {
+      flex: 1;
+      border-top: 2px solid #000;
+      position: relative;
+      background: radial-gradient(circle at top left, #333, #111);
+    }
+    #right {
+      flex: 1;
+      border-left: 2px solid #000;
+      display: flex;
+      flex-direction: column;
+      background: #222;
+      color: #eee;
+    }
+    #jsonPreview, #optimizedJsonPreview {
+      flex: 1;
+      width: 100%;
+      border: none;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 12px;
+      resize: none;
+      background: #111;
+      color: #0f0;
+    }
+    /* Metallic Node Base */
+    .drawflow-node {
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.4),
+                  inset -2px -2px 4px rgba(0,0,0,0.6),
+                  0 4px 10px rgba(0,0,0,0.8);
+      border: 1px solid #aaa;
+      background: linear-gradient(145deg, #d7d7d7, #6d6d6d);
+      color: #111;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+    }
+    .drawflow-node::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 50%;
+      background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+    .drawflow-node.start {
+      width: 60px !important;
+      height: 60px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle at top left, #fff, #aaa);
+      border: 2px solid #ccc;
+      color: #000;
+    }
+ 
+    .drawflow-node.end {
+      width: 60px !important;
+      height: 60px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle at bottom right, #444, #000);
+      border: 2px solid #555;
+      color: #fff;
+    }
+    .drawflow-node.process {
+      border-radius: 8px;
+      background: linear-gradient(145deg, #c0c0c0, #707070);
+      border: 2px solid #999;
+    }
+    .drawflow-node.decision {
+      transform: rotate(45deg);
+      width: 100px !important;
+      height: 100px !important;
+      background: linear-gradient(145deg, #e6e6e6, #7d7d7d);
+      border: 2px solid #aaa;
+    }
+    .drawflow-node.decision input {
+      transform: rotate(-45deg);
+    }
+    .drawflow-node.start input,
+    .drawflow-node.end input {
+      background: transparent;
+      border: none;
+      font-weight: bold;
+      text-align: center;
+      outline: none;
+      width: 50px;
+      color: inherit;
+    }
+    .connector-label {
+      background: linear-gradient(#eee, #bbb);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      border: 1px solid #888;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .selected {
+      outline: 3px dashed #0ff;
+    }
+ 
+  </style>
+</head>
+<body>
+
+  <div id="left">
+    <div id="toolbar">
+      <button onclick="addNode('Start')">⚪ Start</button>
+      <button onclick="addNode('Process')">🔧 Process</button>
+      <button onclick="addNode('Decision')">❓ Decision</button>
+      <button onclick="addNode('End')">⚫ End</button>
+      <button onclick="editor.clear(); cleanupAllLabels(); updateJSON();">🧹 Clear</button>
+            <button onclick="saveJSON()">💾 Save JSON</button>
+      <button onclick="document.getElementById('loadFile').click()">📂 Load JSON</button>
+      <input type="file" id="loadFile" accept=".json" style="display:none" onchange="loadJSON(event)">
+    </div>
+    <div id="drawflow"></div>
+  </div>
+
+  <div id="right">
+    <h3 style="margin:10px;">📄 Full JSON</h3>
+    <textarea id="jsonPreview" readonly></textarea>
+    <h3 style="margin:10px;">⚡ Optimized JSON</h3>
+    <textarea id="optimizedJsonPreview" readonly></textarea>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/drawflow/dist/drawflow.min.js"></script>
+  <script>
+    const container = document.getElementById('drawflow');
+    const jsonArea = document.getElementById('jsonPreview');
+    const optimizedJsonArea = document.getElementById('optimizedJsonPreview');
+
+    window.editor = new Drawflow(container, { zoom: true });
+    editor.start();
+    console.log("✅ Drawflow editor started");
+
+    let nodeCounter = 1;
+    let connectorCounter = 0;
+
+    const connectorLabels = {};
+    const connectorToLabelElem = {};
+    const connectionMap = {};
+    const connectorToPath = {};
+    let selectedElement = null;
+
+    function addNode(type) {
+      const containerRect = container.getBoundingClientRect();
+      const x = containerRect.width / 2 - 50; // center top
+      const y = 20; // 20px from top
+
+      console.log(`➕ Adding node: ${type} at x:${x}, y:${y}`);
+
+      const html = `<input value="${type}"
+                    oninput="updateNodeLabel(${nodeCounter}, this.value); updateJSON();">`;
+
+      const id = editor.addNode(
+        type, 1, 1,
+        x, y,
+        type.toLowerCase(),
+        { label: type },
+        html
+      );
+
+      nodeCounter++;
+      updateJSON();
+    }
+
+    function updateNodeLabel(id, text) {
+      console.log(`✏️ Updating node ${id} label to "${text}"`);
+      const node = editor.getNodeFromId(id);
+      if (node && node.data) node.data.label = text;
+    }
+
+    function updateJSON() {
+      const data = editor.export();
+      const fullData = { nodes: data, connectors: connectorLabels };
+      jsonArea.value = JSON.stringify(fullData, null, 2);
+      console.log("📄 Full JSON updated");
+
+      const optimized = { nodes: [], connectors: [] };
+      if (data.drawflow && data.drawflow.Home && data.drawflow.Home.data) {
+        const nodes = data.drawflow.Home.data;
+        for (let id in nodes) {
+          const n = nodes[id];
+          optimized.nodes.push({
+            id,
+            type: n.name,
+            label: n.data.label,
+            position: { x: n.pos_x, y: n.pos_y }
+          });
+          for (let outKey in n.outputs) {
+            n.outputs[outKey].connections.forEach(c => {
+              const label = findConnectorLabel(id, c.node);
+              optimized.connectors.push({ from: id, to: c.node, label });
+            });
+          }
+        }
+      }
+      optimizedJsonArea.value = JSON.stringify(optimized, null, 2);
+      console.log("⚡ Optimized JSON updated");
+    }
+
+    function findConnectorLabel(from, to) {
+      const key = `${from}-${to}`;
+      const connId = connectionMap[key];
+      return connId ? connectorLabels[connId] : "";
+    }
+
+    function addConnectorLabel(connection, connId) {
+      console.log(`🔗 Adding connector label for ${connId}`);
+      const svg = container.querySelector("svg").lastElementChild;
+      //if (!svg) return;
+
+      const fo = document.createElementNS("http://www.w3.org/2000/svg", "foreignObject");
+      fo.setAttribute("width", "80");
+      fo.setAttribute("height", "20");
+
+      const div = document.createElement("div");
+      div.className = "connector-label";
+      div.innerText = connectorLabels[connId];
+      div.dataset.connId = connId;
+      div.style.width = "100%";
+      div.style.height = "100%";
+
+      fo.appendChild(div);
+      svg.appendChild(fo);
+
+      connectorToLabelElem[connId] = fo;
+
+      div.addEventListener("dblclick", () => {
+        div.contentEditable = true;
+        div.focus();
+      });
+      div.addEventListener("blur", () => {
+        div.contentEditable = false;
+        connectorLabels[connId] = div.innerText;
+        console.log(`✏️ Connector ${connId} label updated to "${div.innerText}"`);
+        updateJSON();
+      });
+
+      updateConnectorPositionFor(connId);
+    }
+
+    function updateConnectorPositionFor(connId) {
+      const fo = connectorToLabelElem[connId];
+      const path = connectorToPath[connId];
+      if (!fo || !path) return;
+
+      try {
+        const bbox = path.getBBox();
+        fo.setAttribute("x", bbox.x + bbox.width / 2 - 40);
+        fo.setAttribute("y", bbox.y + bbox.height / 2 - 10);
+      } catch (err) {}
+    }
+
+    function updateAllConnectorPositions() {
+      Object.keys(connectorToLabelElem).forEach(connId => updateConnectorPositionFor(connId));
+    }
+
+    function cleanupAllLabels() {
+      console.log("🧹 Cleaning up all connector labels");
+      for (const connId in connectorToLabelElem) {
+        const fo = connectorToLabelElem[connId];
+        if (fo && fo.remove) fo.remove();
+      }
+      Object.keys(connectorToLabelElem).forEach(k => delete connectorToLabelElem[k]);
+      Object.keys(connectorLabels).forEach(k => delete connectorLabels[k]);
+      Object.keys(connectionMap).forEach(k => delete connectionMap[k]);
+      Object.keys(connectorToPath).forEach(k => delete connectorToPath[k]);
+    }
+
+    editor.on('connectionCreated', (connection) => {
+      const connId = `conn-${++connectorCounter}`;
+      connectorLabels[connId] = "Label";
+      const key = `${connection.output_id}-${connection.input_id}`;
+      connectionMap[key] = connId;
+
+      const paths = container.querySelectorAll("svg > path");
+      const path = paths[paths.length - 1];
+      if (path) connectorToPath[connId] = path;
+
+      console.log(`🔗 Connection created: ${key} (${connId})`);
+      //addConnectorLabel(connection, connId);
+      updateJSON();
+    });
+
+    editor.on('connectionRemoved', (connection) => {
+      const key = `${connection.output_id}-${connection.input_id}`;
+      const connId = connectionMap[key];
+      if (connId) {
+        console.log(`❌ Connection removed: ${key} (${connId})`);
+        const fo = connectorToLabelElem[connId];
+        if (fo) fo.remove();
+        delete connectorToLabelElem[connId];
+        delete connectorLabels[connId];
+        delete connectorToPath[connId];
+        delete connectionMap[key];
+        updateJSON();
+      }
+    });
+
+    editor.on('nodeRemoved', (nodeId) => {
+      console.log(`❌ Node removed: ${nodeId}`);
+      const nodeIdStr = String(nodeId);
+      const keysToRemove = [];
+
+      for (const key in connectionMap) {
+        const parts = key.split('-');
+        if (parts.length !== 2) continue;
+        const from = String(parts[0]);
+        const to = String(parts[1]);
+        if (from === nodeIdStr || to === nodeIdStr) keysToRemove.push(key);
+      }
+
+      keysToRemove.forEach(key => {
+        const connId = connectionMap[key];
+        if (!connId) return;
+        const fo = connectorToLabelElem[connId];
+        if (fo && fo.remove) fo.remove();
+        delete connectorToLabelElem[connId];
+        delete connectorLabels[connId];
+        delete connectorToPath[connId];
+        delete connectionMap[key];
+        console.log(`🧹 Removed label for connection ${connId}`);
+      });
+
+      updateJSON();
+    });
+
+    editor.on('nodeMoved', () => {
+      console.log("↕ Node moved");
+      updateJSON();
+      updateAllConnectorPositions();
+    });
+    editor.on('nodeCreated', (id) => console.log(`➕ Node created: ${id}`));
+
+    container.addEventListener("mousemove", updateAllConnectorPositions);
+
+    container.addEventListener("click", (e) => {
+      if (selectedElement) selectedElement.classList.remove("selected");
+      if (e.target.closest(".drawflow-node")) {
+        selectedElement = e.target.closest(".drawflow-node");
+        selectedElement.classList.add("selected");
+        console.log(`🔹 Node selected: ${selectedElement.getAttribute("data-node-id")}`);
+      } else {
+        selectedElement = null;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.key === "Delete" || e.key === "Backspace") && selectedElement) {
+        const id = selectedElement.getAttribute("data-node-id");
+        console.log(`❌ Deleting node via keyboard: ${id}`);
+        editor.removeNodeId(id);
+        selectedElement = null;
+        updateJSON();
+      }
+    });
+
+        // 💾 Save JSON as file
+    function saveJSON() {
+      const dataStr = JSON.stringify(editor.export(), null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "diagram.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+       // 📂 Load JSON file
+    function loadJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          editor.clear();
+          editor.import(data);
+          updateJSON();
+          alert("✅ JSON loaded successfully!");
+        } catch (err) {
+          alert("❌ Error loading JSON: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+  </script>
+</body>
+</html>
+
+

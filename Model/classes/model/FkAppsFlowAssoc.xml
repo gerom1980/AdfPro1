@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE Association SYSTEM "jbo_03_01.dtd">
+<!---->
+<Association
+  xmlns="http://xmlns.oracle.com/bc4j"
+  Name="FkAppsFlowAssoc"
+  Version="12.2.1.22.48"
+  InheritPersonalization="merge">
+  <DesignTime>
+    <Attr Name="_isCodegen" Value="true"/>
+  </DesignTime>
+  <AssociationEnd
+    Name="PROD_CONFIG"
+    Cardinality="1"
+    Source="true"
+    Owner="model.PROD_CONFIG">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_aggregation" Value="0"/>
+      <Attr Name="_finderName" Value="PROD_CONFIG"/>
+      <Attr Name="_foreignKey" Value="model.PROD_CONFIG.ProdConfigPk"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.PROD_CONFIG.Id"/>
+    </AttrArray>
+  </AssociationEnd>
+  <AssociationEnd
+    Name="AppPagesStates"
+    Cardinality="-1"
+    Owner="model.AppPagesStates">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_aggregation" Value="0"/>
+      <Attr Name="_finderName" Value="AppPagesStates"/>
+      <Attr Name="_foreignKey" Value="model.AppPagesStates.FkAppsFlow"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.AppPagesStates.FlowProdId"/>
+    </AttrArray>
+  </AssociationEnd>
+</Association>

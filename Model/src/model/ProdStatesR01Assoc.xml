@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<!DOCTYPE Association SYSTEM "jbo_03_01.dtd">
+<!---->
+<Association
+  xmlns="http://xmlns.oracle.com/bc4j"
+  Name="ProdStatesR01Assoc"
+  Version="12.2.1.11.57"
+  InheritPersonalization="merge">
+  <DesignTime>
+    <Attr Name="_isCodegen" Value="true"/>
+  </DesignTime>
+  <AssociationEnd
+    Name="PROD_CONFIG"
+    Cardinality="1"
+    Source="true"
+    Owner="model.PROD_CONFIG"
+    CascadeDelete="true"
+    LockLevel="NONE"
+    CascadeUpdate="true">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_aggregation" Value="0"/>
+      <Attr Name="_finderName" Value="PROD_CONFIG"/>
+      <Attr Name="_foreignKey" Value="model.PROD_CONFIG.ProdConfigPk"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.PROD_CONFIG.Id"/>
+    </AttrArray>
+  </AssociationEnd>
+  <AssociationEnd
+    Name="PROD_STATES"
+    Cardinality="-1"
+    Owner="model.PROD_STATES"
+    HasOwner="true">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_aggregation" Value="0"/>
+      <Attr Name="_finderName" Value="PROD_STATES"/>
+      <Attr Name="_foreignKey" Value="model.PROD_STATES.ProdStatesR01"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.PROD_STATES.ProdFlowId"/>
+    </AttrArray>
+  </AssociationEnd>
+</Association>

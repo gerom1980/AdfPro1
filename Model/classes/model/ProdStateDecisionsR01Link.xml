@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<!DOCTYPE ViewLink SYSTEM "jbo_03_01.dtd">
+<!---->
+<ViewLink
+  xmlns="http://xmlns.oracle.com/bc4j"
+  Name="ProdStateDecisionsR01Link"
+  Version="12.2.1.11.57"
+  InheritPersonalization="merge"
+  EntityAssociation="model.ProdStateDecisionsR01Assoc">
+  <ViewLinkDefEnd
+    Name="PROD_CONFIGView"
+    Cardinality="1"
+    Source="true"
+    Owner="model.PROD_CONFIGView">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_finderName" Value="PROD_CONFIGView"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.PROD_CONFIGView.Id"/>
+    </AttrArray>
+  </ViewLinkDefEnd>
+  <ViewLinkDefEnd
+    Name="PROD_STATE_DECISIONSView"
+    Cardinality="-1"
+    Owner="model.PROD_STATE_DECISIONSView">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_finderName" Value="PROD_STATE_DECISIONSView"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.PROD_STATE_DECISIONSView.ProdFlowId"/>
+    </AttrArray>
+  </ViewLinkDefEnd>
+</ViewLink>

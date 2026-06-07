@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <task-flow-definition id="BodyTF">
+    <data-control-scope>
+      <shared/>
+    </data-control-scope>
+    <use-page-fragments/>
+  </task-flow-definition>
+</adfc-config>

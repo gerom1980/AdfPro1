@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Employees</title>
+
+  <!-- Form.io -->
+  <link rel="stylesheet" href="https://cdn.form.io/formiojs/formio.full.min.css" /> 
+  <script type="text/javascript" src="../resources/js/formio.full.min.js"></script>
+  <style>
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .emp-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .emp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+
+    .emp-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .emp-id {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .emp-info {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pagination {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .pagination button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      padding: 8px 14px;
+      margin: 0 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .pagination button:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Employees</h2>
+
+<div id="cards" class="cards-grid"></div>
+
+<div class="pagination">
+  <button id="prevBtn">Prev</button>
+  <span id="pageInfo"></span>
+  <button id="nextBtn">Next</button>
+</div>
+
+<script>
+  const API_URL = "http://127.0.0.1:7101/ViewController/employees";
+  const PAGE_SIZE = 4;
+
+  let allEmployees = [];
+  let currentPage = 1;
+
+  function renderCards() {
+    const container = document.getElementById("cards");
+    container.innerHTML = "";
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const end = start + PAGE_SIZE;
+    const pageData = allEmployees.slice(start, end);
+
+    pageData.forEach(emp => {
+      const card = document.createElement("div");
+      card.className = "emp-card";
+
+      card.innerHTML = `
+        <div class="emp-name">${emp.EMP_NAME}</div>
+        <div class="emp-id">Employee #${emp.EMP_ID}</div>
+        <div class="emp-info"><b>Salary:</b> ${emp.SALARY.toLocaleString()}</div>
+        <div class="emp-info"><b>Hire Date:</b> ${emp.HIRE_DATE}</div>
+        <div class="emp-info">
+          <span class="badge">Dept ${emp.DEPT_ID}</span>
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+
+    document.getElementById("pageInfo").innerText =
+      `Page ${currentPage} of ${Math.ceil(allEmployees.length / PAGE_SIZE)}`;
+
+    document.getElementById("prevBtn").disabled = currentPage === 1;
+    document.getElementById("nextBtn").disabled =
+      currentPage === Math.ceil(allEmployees.length / PAGE_SIZE);
+  }
+
+  document.getElementById("prevBtn").onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderCards();
+    }
+  };
+
+  document.getElementById("nextBtn").onclick = () => {
+    if (currentPage < Math.ceil(allEmployees.length / PAGE_SIZE)) {
+      currentPage++;
+      renderCards();
+    }
+  };
+
+  fetch(API_URL)
+    .then(res => res.json())
+    .then(data => {
+      allEmployees = data.items || [];
+      renderCards();
+    })
+    .catch(err => {
+      document.getElementById("cards").innerHTML =
+        "<b>Error loading employees</b>";
+      console.error(err);
+    });
+</script>
+
+</body>
+</html>

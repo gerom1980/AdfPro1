@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:af="http://xmlns.oracle.com/adf/faces/rich"
+                xmlns:f="http://java.sun.com/jsf/core">
+  <af:panelGroupLayout id="pgl1" layout="vertical">
+    <!-- ✅ Inline frame that loads your HTML + JS -->
+    <af:inlineFrame id="drawflowFrame" source="/drawflow.html" inlineStyle="height:400px; width:900px; border:none;"
+                    styleClass="AFStretchWidth"/>
+    <!-- Hidden input to store JSON or values from ADF --> 
+    <af:inputText id="passedValueHidden" rows="8" columns="250"
+              value="#{pageFlowScope.jscon}"
+              clientComponent="true"
+              visible="true"> 
+  <af:serverListener type="jsonUpdated" method="onJsonUpdatedFromClient"/>
+
+</af:inputText>
+    <!-- ✅ JavaScript functions r3:2:passedValueHidden
+                      <af:clientListener method="sendJsonToIframe" type="click" />
+
+    -->
+    <af:resource type="javascript">
+      <![CDATA[ 
+
+function printFromHiddenInput() {
+  // Get all elements that end with passedValueHidden
+  var input = document.querySelector("[name='it30']");
+  if (input) console.log("✅ it30 value:", input.value);
+}
+ 
+      ]]>
+    </af:resource>
+    <af:resource type="javascript">
+      <![CDATA[
+        function sendJsonToIframe() {
+        console.log("sendJsonToIframe call!");
+          // 1️⃣ Get the hidden input (by name or by id suffix)
+          var input = document.querySelector("[name='it30']")  ;
+          if (!input) {
+            console.log("⚠️ Hidden input not found!");
+            return;
+          }
+
+          var jsonValue1 = input.value;
+          console.log("String iframe >>>>>>>", jsonValue1);
+          let jsonValue = JSON.parse(jsonValue1);
+
+          console.log("📤 Sending to iframe:", jsonValue);
+
+          // 2️⃣ Find the iframe
+          var iframe =  document.querySelector("[id$='drawflowFrame']");
+
+          if (iframe && iframe.contentWindow) {
+            // 3️⃣ Send JSON string to iframe
+            iframe.contentWindow.postMessage(jsonValue, "*");
+            console.log("✅ JSON sent to iframe successfully!");
+          } else {
+            console.warn("⚠️ Iframe not found or not ready!");
+          }
+        }
+
+ 
+      ]]>
+    </af:resource>
+    <af:resource type="javascript">
+<![CDATA[
+  window.addEventListener("message", function(event) {
+    if (event.data && event.data.type === "drawflowUpdated") {
+      console.log("📥 Received updated JSON from iframe:", event.data.data);
+
+      var hiddenInput = document.querySelector("[id$='passedValueHidden']");
+      if (!hiddenInput) {
+        console.warn("⚠️ Hidden input not found!");
+        return;
+      }
+
+      // Get the ADF component handle
+      var comp = AdfPage.PAGE.findComponent(hiddenInput.id);
+       
+       var input = document.getElementsByName("it30")[0];
+      //var comp1 = AdfPage.PAGE.findComponentByPartialId("it30");
+      //var comp1 = AdfPage.PAGE.findComponent("it30");
+      //var comp1 = AdfPage.PAGE.findComponent("it30");
+      updateIt30InParent(event.data);
+      //   console.log(AdfPage.PAGE.getClientIds());
+      if (comp) {
+        // ✅ Set value via ADF component (updates the model)
+        //comp.setValue(JSON.stringify(event.data.data));
+
+        comp.setValue(JSON.parse(JSON.stringify(event.data.data, null, 2))); // pretty print with indentation
+        //comp1.setValue(JSON.parse(JSON.stringify(event.data.data, null, 2))); // pretty print with indentation
+         input.value = JSON.parse(JSON.stringify(event.data.data, null, 2)); // 👈 formatted JSON text
+
+        //console.log("ADF raw value:", comp.getValue());
+        //console.log("Readable JSON:\n" + JSON.parse(comp.getValue()));
+        
+        console.log("✅ Updated ADF hidden input value:", comp.getValue());
+
+        // ✅ Send ADF custom event to server listener
+        AdfCustomEvent.queue(comp, "jsonUpdated", { json: comp.getValue() }, true);
+        console.log("✅ ADF Custom Event queued successfully!");
+      } else {
+        console.warn("⚠️ ADF component not found for id:", hiddenInput.id);
+      }
+    }
+  });
+  
+  function updateIt30InParent1(value) {
+  try {
+    // ✅ access parent ADF page
+    var parentWindow = window.parent;
+    //var input = document.getElementsByName("it30")[0];
+    // ✅ find ADF component by partial ID (if region is inside page)
+    // var it30Comp = parentWindow.AdfPage.PAGE.findComponentByAbsoluteId("it30");
+    var it30Comp = document.querySelector("[id$='it30']");
+    var comp = AdfPage.PAGE.findComponent(it30Comp.id);
+   console.log("✅ value");
+
+    console.log(value);
+    if (comp) {
+      // ✅ update value properly so ADF detects change
+      comp.setValue(value);
+      
+      // ✅ trigger ADF value change event so Commit button activates
+      //parentWindow.AdfCustomEvent.queue(comp, "valueChange", {value: value}, true);
+      //parentWindow.AdfPage.PAGE.sendPartialChange(comp);
+      
+      console.log("✅ comp updated successfully!");
+    } else {
+      console.error("⚠️ comp component not found in parent page.");
+    }
+  } catch (err) {
+    console.error("🚨 Error updating it30 from region:", err);
+  }
+}
+function updateIt30InParent(value) {
+  try {
+    var parentWindow = window.parent;
+
+    // find component DOM element in parent
+    var it30Comp = parentWindow.document.querySelector("[id$='it30']");
+    it30Comp.value = value;
+    if (!it30Comp) {
+      console.error("⚠️ Could not find input element ending with 'it30' in parent.");
+      return;
+    }
+
+    // find its ADF proxy in parent
+    var comp = parentWindow.AdfPage.PAGE.findComponent(it30Comp.id);
+
+    if (comp) {
+      // ✅ set value
+      comp.setValue(value);
+
+      // ✅ trigger valueChange event so ADF detects the change
+      parentWindow.AdfPage.PAGE.queueEvent(comp, "valueChange");
+
+      console.log("✅ comp updated successfully!");
+    } else {
+      console.error("⚠️ ADF component proxy not found in parent page.");
+    }
+  } catch (err) {
+    console.error("🚨 Error updating it30 from region:", err);
+  }
+}
+  function handleJsonUpdate(event) {
+    var jsonData = event.getParameters().json;
+    console.log("📥 handleJsonUpdate received JSON>>>>>>>>>>>>>>>>>>", jsonData);
+}
+]]>
+</af:resource>
+  </af:panelGroupLayout>
+</ui:composition>

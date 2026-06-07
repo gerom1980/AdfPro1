@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:af="http://xmlns.oracle.com/adf/faces/rich"
+                xmlns:f="http://java.sun.com/jsf/core">
+    <af:resource type="css">
+        .af_commandButton.modern-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            min-width: 100px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .af_commandButton.modern-btn:hover {
+            background-color: #1e40af !important;
+        }
+
+        .af_commandButton.modern-btn.selected {
+            background-color: #0f172a !important;
+            box-shadow: 0 0 0 3px #93c5fd;
+        }
+    </af:resource>
+    <af:panelGroupLayout layout="vertical" id="pgl1" rendered="false">
+          Show value of  >>>>>>>>>>>>> 'i'  
+        <af:outputText value="#{pageFlowScope.ProdStatesBean.i}" id="otI"/>
+          Iterate over stateList  
+        <af:iterator value="#{pageFlowScope.ProdStatesBean.stateList}" var="item" id="it1">
+            <af:panelGroupLayout layout="horizontal" id="pgl2">
+                <!-- Assuming the keys are known: id, code, description -->
+                <af:outputText value="VALOF: #{item['VALOF']}" id="VALOF"/>
+                <af:spacer width="10"/>
+                <af:outputText value="DEPEND_ON: #{item['DEPEND_ON']}" id="DEPEND_ON"/>
+                <af:spacer width="10"/>
+                <af:outputText value="ELEMENT_TYPE: #{item['ELEMENT_TYPE']}" id="ELEMENT_TYPE"/>
+                <af:spacer width="10"/>
+                <af:outputText value="ELEMENT_NAME: #{item['ELEMENT_NAME']}" id="ELEMENT_NAME"/>
+                <af:spacer width="10"/>
+                <af:outputText value="ELEMENT_SEQ: #{item['ELEMENT_SEQ']}" id="ELEMENT_SEQ"/>
+            </af:panelGroupLayout>
+        </af:iterator>
+    </af:panelGroupLayout>
+    <af:panelGroupLayout layout="horizontal"  rendered="false">
+        <af:iterator value="#{pageFlowScope.ProdStatesBean.stateList}" var="item" id="i1">
+    <af:panelGroupLayout layout="horizontal" id="pgl#{item.ELEMENT_SEQ}">
+        <af:outputLabel value="#{item.ELEMENT_NAME}" id="ol1"/>
+
+        <!-- Type 1: Text Input -->
+        <af:inputText
+            rendered="#{item.ELEMENT_TYPE == 1}"
+            id="input#{item.ELEMENT_NAME}"
+            value="#{pageFlowScope[item.ELEMENT_NAME]}" />
+
+        <!-- Type 2: Date Input -->
+        <af:inputDate
+            rendered="#{item.ELEMENT_TYPE == 2}"
+            id="input#{item.ELEMENT_NAME}"
+            value="#{pageFlowScope[item.ELEMENT_NAME]}" />
+
+        <!-- Type 3: Select One Choice -->
+        <af:selectOneChoice
+            rendered="#{item.ELEMENT_TYPE == 3}"
+            id="input#{item.ELEMENT_NAME}"
+            value="#{pageFlowScope[item.ELEMENT_NAME]}">
+            <f:selectItems value="#{item.JSON_LIST}" id="si1"/>
+        </af:selectOneChoice>
+    </af:panelGroupLayout>
+</af:iterator>
+    </af:panelGroupLayout>
+    <af:panelGroupLayout layout="horizontal" id="pgl3" partialTriggers="i2:it2 i2:id1 i2:soc1">
+        <af:iterator value="#{pageFlowScope.ProdStatesBean.elements}" var="item" id="i2">
+            <af:panelGroupLayout layout="horizontal" id="pgl4">
+                <af:outputLabel value="#{item.elementName}" id="ol2"/>
+                <!-- Type 1: Text Input -->
+                <af:inputText rendered="#{item.elementType == 1}" id="it2"
+                              value="#{pageFlowScope[item.elementName]}" autoSubmit="true"
+                              valueChangeListener="#{pageFlowScope.ProdStatesBean.lsnrAction}"/>
+                <!-- Type 2: Date Input -->
+                <af:inputDate rendered="#{item.elementType == 2}" id="id1"  autoSubmit="true"
+                              value="#{pageFlowScope[item.elementName]}" valueChangeListener="#{pageFlowScope.ProdStatesBean.lsnrAction}"/>
+                <!-- Type 3: Select One Choice -->
+                <af:selectOneChoice rendered="#{item.elementType == 3}" id="soc1"  autoSubmit="true"
+                                    value="#{pageFlowScope[item.elementName]}" valueChangeListener="#{pageFlowScope.ProdStatesBean.lsnrAction}" >
+                    <f:selectItems value="#{item.jsonList}" id="si2"/>
+                </af:selectOneChoice>
+            </af:panelGroupLayout>
+        </af:iterator>
+    </af:panelGroupLayout>
+</ui:composition>
+

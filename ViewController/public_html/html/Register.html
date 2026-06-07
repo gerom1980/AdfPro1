@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employees Form</title>
+
+  <!-- Bootstrap 5 -->
+ 
+    <link type="text/css" rel="stylesheet" href="../resources/css/bootstrap.min.css"/> 
+    <link type="text/css" rel="stylesheet" href="../resources/css/formio.full.min.css"/>
+    <!-- Modern Custom Theme -->
+  <style>
+    body {
+      background: #f4f6f9;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      padding: 30px;
+    }
+
+    .form-container {
+      max-width: 800px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    }
+
+    .formio-form label {
+      font-weight: 600;
+      color: #444;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      transition: all .2s;
+    }
+
+    .form-control:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79,70,229,.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 26px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .formio-errors {
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h3 class="mb-4 text-center">Employees Form</h3>
+    <div id="formio"></div>
+  </div>
+
+  <!-- Form.io JS -->
+  <!--<script src="https://cdn.form.io/formiojs/formio.full.min.js"></script>-->
+    <script type="text/javascript" src="../resources/js/formio.full.min.js"></script>
+    <script>
+    Formio.createForm(
+      document.getElementById('formio'),
+      'http://localhost:3001/employeespage',
+      {
+        framework: 'bootstrap5'
+      }
+    ).then(function(form) {
+      form.on('submit', function(submission) {
+        console.log('Submitted data:', submission.data);
+        alert('Saved successfully!');
+      });
+    });
+  </script>
+
+</body>
+</html>

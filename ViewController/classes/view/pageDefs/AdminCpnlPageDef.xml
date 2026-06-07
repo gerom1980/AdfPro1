@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.2.1.11.57" id="AdminCpnlPageDef"
+                Package="view.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="PROD_CONFIGView1" RangeSize="25" DataControl="AppModuleDataControl" id="PROD_CONFIGView1Iterator"/>
+    <searchRegion Binds="PROD_CONFIGView1Iterator" Criteria=""
+                  Customizer="oracle.jbo.uicli.binding.JUSearchBindingCustomizer" id="PROD_CONFIGView1Query"/>
+    <iterator Binds="PROD_STATESView1" RangeSize="25" DataControl="AppModuleDataControl" id="PROD_STATESView1Iterator"/>
+    <searchRegion Binds="PROD_STATESView1Iterator" Criteria=""
+                  Customizer="oracle.jbo.uicli.binding.JUSearchBindingCustomizer" id="PROD_STATESView1Query"/>
+    <iterator Binds="PROD_STATE_DECISIONSView1" RangeSize="25" DataControl="AppModuleDataControl"
+              id="PROD_STATE_DECISIONSView1Iterator"/>
+    <searchRegion Binds="PROD_STATE_DECISIONSView1Iterator" Criteria=""
+                  Customizer="oracle.jbo.uicli.binding.JUSearchBindingCustomizer" id="PROD_STATE_DECISIONSView11Query"/>
+    <taskFlow id="MainTF1" taskFlowId="/WEB-INF/MainTF.xml#MainTF"
+              xmlns="http://xmlns.oracle.com/adf/controller/binding" Refresh="ifNeeded" activation="deferred"
+              RefreshCondition="#{bindings.Id.inputValue ne null}">
+      <parameters>
+        <parameter id="param" value="#{bindings.Id.inputValue}"/>
+        <parameter id="randVal" value="#{pageFlowScope.randVal}"/>
+        <parameter id="stateId" value="#{bindings.Id1.inputValue}"/>
+      </parameters>
+    </taskFlow>
+    <taskFlow id="SearchTF1" taskFlowId="/WEB-INF/SearchTF.xml#SearchTF"
+              xmlns="http://xmlns.oracle.com/adf/controller/binding" Refresh="ifNeeded" activation="deferred"
+              RefreshCondition="#{bindings.Id.inputValue ne null}">
+      <parameters>
+        <parameter id="param" value="#{bindings.Id.inputValue}"/>
+        <parameter id="inClob" value="#{pageFlowScope.inClob}"/> 
+      </parameters>
+    </taskFlow>
+    <iterator Binds="ELEMENTS_DEFView2" RangeSize="25" DataControl="AppModuleDataControl"
+              id="ELEMENTS_DEFView2Iterator"/>
+    <searchRegion Binds="ELEMENTS_DEFView2Iterator" Criteria=""
+                  Customizer="oracle.jbo.uicli.binding.JUSearchBindingCustomizer" id="ELEMENTS_DEFView2Query"/>
+    <taskFlow id="DiagramTF1" taskFlowId="/WEB-INF/DiagramTF.xml#DiagramTF" activation="deferred"
+              xmlns="http://xmlns.oracle.com/adf/controller/binding" Refresh="ifNeeded"
+              RefreshCondition="#{bindings.Id.inputValue}">
+      <parameters>
+        <parameter id="jscon" value="#{bindings.DiagramScript.inputValue}"/>
+      </parameters>
+    </taskFlow>
+    <iterator Binds="PROD_STATE_DECISIONSView2" RangeSize="25" DataControl="AppModuleDataControl"
+              id="PROD_STATE_DECISIONSView2"/>
+    <iterator id="PROD_STATESView2" Binds="PROD_STATESView2" DataControl="AppModuleDataControl" RangeSize="25"/>
+  </executables>
+  <bindings>
+    <tree IterBinding="PROD_CONFIGView1Iterator" id="PROD_CONFIGView1">
+      <nodeDefinition DefName="model.PROD_CONFIGView" Name="PROD_CONFIGView10">
+        <AttrNames>
+          <Item Value="Id"/>
+          <Item Value="FlowName"/>
+          <Item Value="TableTarget"/>
+          <Item Value="DeployAction"/>
+          <Item Value="FlowDescription"/>
+          <Item Value="DiagramScript"/>
+        </AttrNames>
+        <Accessors>
+          <Item Value="ELEMENTS_DEFView"/>
+          <Item Value="AppPagesStatesVO"/>
+        </Accessors>
+      </nodeDefinition>
+      <nodeDefinition DefName="model.ELEMENTS_DEFView" Name="PROD_CONFIGView11">
+        <AttrNames>
+          <Item Value="Id"/>
+          <Item Value="DependOn"/>
+          <Item Value="Description"/>
+          <Item Value="ElementName"/>
+          <Item Value="ElementQuery"/>
+          <Item Value="ElementSeq"/>
+          <Item Value="ElementType"/>
+          <Item Value="FormId"/>
+          <Item Value="PfsParam"/>
+          <Item Value="Section"/>
+          <Item Value="Style"/>
+        </AttrNames>
+      </nodeDefinition>
+      <nodeDefinition DefName="model.AppPagesStatesVO" Name="PROD_CONFIGView11">
+        <AttrNames>
+          <Item Value="Id"/>
+          <Item Value="FlowProdId"/>
+          <Item Value="PageId"/>
+          <Item Value="Qstr"/>
+          <Item Value="StateId"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="PROD_STATESView1Iterator" id="PROD_STATESView1">
+      <nodeDefinition DefName="model.PROD_STATESView" Name="PROD_STATESView10">
+        <AttrNames>
+          <Item Value="Id"/>
+          <Item Value="ProdFlowId"/>
+          <Item Value="Code"/>
+          <Item Value="Description"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="ELEMENTS_DEFView2Iterator" id="ELEMENTS_DEFView2">
+      <nodeDefinition DefName="model.ELEMENTS_DEFView" Name="ELEMENTS_DEFView20">
+        <AttrNames>
+          <Item Value="Id"  Binds="Id"/>
+          <Item Value="ElementType"/>
+          <Item Value="ElementName"/>
+          <Item Value="ElementSeq"/>
+          <Item Value="FormId"/>
+          <Item Value="ElementQuery" Binds="ElementQuery"/>
+          <Item Value="Description"/>
+          <Item Value="PfsParam"/>
+          <Item Value="Section"/>
+          <Item Value="Style"/>
+          <Item Value="DependOn"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="PROD_STATE_DECISIONSView1Iterator" id="PROD_STATE_DECISIONSView1">
+      <nodeDefinition DefName="model.PROD_STATE_DECISIONSView" Name="PROD_STATE_DECISIONSView10">
+        <AttrNames>
+          <Item Value="Id"/>
+          <Item Value="ProdFlowId"/>
+          <Item Value="CodeState"/>
+          <Item Value="NextState"/>
+          <Item Value="DecisionCode"/>
+          <Item Value="DecisionDescription"/>
+          <Item Value="DecisionActionScript"/>
+          <Item Value="StateId"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <tree IterBinding="PROD_STATE_DECISIONSView1Iterator" id="PROD_STATE_DECISIONSView11">
+      <nodeDefinition DefName="model.PROD_STATE_DECISIONSView" Name="PROD_STATE_DECISIONSView110">
+        <AttrNames>
+          <Item Value="Id"/>
+          <Item Value="ProdFlowId"/>
+          <Item Value="CodeState"/>
+          <Item Value="NextState"/>
+          <Item Value="DecisionCode"/>
+          <Item Value="DecisionDescription"/>
+          <Item Value="DecisionActionScript"/>
+          <Item Value="StateId"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <attributeValues IterBinding="PROD_CONFIGView1Iterator" id="Id">
+      <AttrNames>
+        <Item Value="Id"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="PROD_CONFIGView1Iterator" id="FlowName">
+      <AttrNames>
+        <Item Value="FlowName"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="PROD_CONFIGView1Iterator" id="TableTarget">
+      <AttrNames>
+        <Item Value="TableTarget"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="PROD_CONFIGView1Iterator" id="DeployAction">
+      <AttrNames>
+        <Item Value="DeployAction"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="PROD_CONFIGView1Iterator" id="FlowDescription">
+      <AttrNames>
+        <Item Value="FlowDescription"/>
+      </AttrNames>
+    </attributeValues>
+    <action IterBinding="PROD_CONFIGView1Iterator" id="First" RequiresUpdateModel="true" Action="first"/>
+    <action IterBinding="PROD_CONFIGView1Iterator" id="Previous" RequiresUpdateModel="true" Action="previous"/>
+    <action IterBinding="PROD_CONFIGView1Iterator" id="Next" RequiresUpdateModel="true" Action="next"/>
+    <action IterBinding="PROD_CONFIGView1Iterator" id="Last" RequiresUpdateModel="true" Action="last"/>
+    <action IterBinding="PROD_CONFIGView1Iterator" id="CreateInsert" RequiresUpdateModel="true"
+            Action="createInsertRow"/>
+    <action IterBinding="PROD_STATESView1Iterator" id="CreateInsert1" RequiresUpdateModel="true"
+            Action="createInsertRow"/>
+    <action IterBinding="PROD_STATE_DECISIONSView1Iterator" id="CreateInsert2" RequiresUpdateModel="true"
+            Action="createInsertRow"/>
+    <action id="Commit" RequiresUpdateModel="true" Action="commitTransaction" DataControl="AppModuleDataControl"/>
+    <action id="Rollback" RequiresUpdateModel="false" Action="rollbackTransaction" DataControl="AppModuleDataControl"/>
+    <attributeValues IterBinding="PROD_STATESView1Iterator" id="Id1">
+      <AttrNames>
+        <Item Value="Id"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="ELEMENTS_DEFView2Iterator" id="ElementQuery">
+      <AttrNames>
+        <Item Value="ElementQuery"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="PROD_CONFIGView1Iterator" id="DiagramScript">
+      <AttrNames>
+        <Item Value="DiagramScript"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="PROD_STATE_DECISIONSView2" id="StateId">
+      <AttrNames>
+        <Item Value="StateId"/>
+      </AttrNames>
+    </attributeValues>
+  </bindings>
+</pageDefinition>

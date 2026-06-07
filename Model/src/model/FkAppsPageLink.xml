@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE ViewLink SYSTEM "jbo_03_01.dtd">
+<!---->
+<ViewLink
+  xmlns="http://xmlns.oracle.com/bc4j"
+  Name="FkAppsPageLink"
+  Version="12.2.1.22.48"
+  InheritPersonalization="merge"
+  EntityAssociation="model.FkAppsPageAssoc">
+  <ViewLinkDefEnd
+    Name="AppPagesVO"
+    Cardinality="1"
+    Source="true"
+    Owner="model.AppPagesVO">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_minCardinality" Value="1"/>
+      <Attr Name="_finderName" Value="AppPagesVO"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.AppPagesVO.PageId"/>
+    </AttrArray>
+  </ViewLinkDefEnd>
+  <ViewLinkDefEnd
+    Name="AppPagesStatesVO"
+    Cardinality="-1"
+    Owner="model.AppPagesStatesVO">
+    <DesignTime>
+      <Attr Name="_isUpdateable" Value="true"/>
+      <Attr Name="_finderName" Value="AppPagesStatesVO"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="model.AppPagesStatesVO.PageId"/>
+    </AttrArray>
+  </ViewLinkDefEnd>
+</ViewLink>

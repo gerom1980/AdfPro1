@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <task-flow-definition id="MainTF">
+    <default-activity>fetchJsonArray</default-activity>
+    <task-flow-reentry>
+      <reentry-allowed/>
+    </task-flow-reentry>
+    <input-parameter-definition id="__4">
+      <name>param</name>
+      <value>#{pageFlowScope.param}</value>
+      <class>java.lang.string</class>
+    </input-parameter-definition>
+    <input-parameter-definition id="__5">
+      <name>randVal</name>
+      <value>#{pageFlowScope.randVal}</value>
+      <class>java.lang.String</class>
+    </input-parameter-definition>
+    <input-parameter-definition id="__6">
+      <name>stateId</name>
+      <value>#{pageFlowScope.stateId}</value>
+      <class>java.lang.String</class>
+    </input-parameter-definition>
+    <managed-bean id="__1">
+      <managed-bean-name>ProdStatesBean</managed-bean-name>
+      <managed-bean-class>ProdStatesBean</managed-bean-class>
+      <managed-bean-scope>pageFlow</managed-bean-scope>
+    </managed-bean>
+    <view id="MainJSFF">
+      <page>/MainJSFF.jsff</page>
+    </view>
+    <method-call id="fetchJsonArray">
+      <method>#{pageFlowScope.ProdStatesBean.fetchJsonArray}</method>
+      <outcome>
+        <fixed-outcome>go</fixed-outcome>
+      </outcome>
+    </method-call>
+    <control-flow-rule id="__2">
+      <from-activity-id>fetchJsonArray</from-activity-id>
+      <control-flow-case id="__3">
+        <from-outcome>go</from-outcome>
+        <to-activity-id>MainJSFF</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <use-page-fragments/>
+  </task-flow-definition>
+</adfc-config>

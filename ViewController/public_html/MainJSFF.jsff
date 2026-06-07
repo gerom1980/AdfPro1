@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:af="http://xmlns.oracle.com/adf/faces/rich"
+                xmlns:f="http://java.sun.com/jsf/core">
+    <af:resource type="css">
+        .af_commandButton.modern-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            min-width: 100px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .af_commandButton.modern-btn:hover {
+            background-color: #1e40af !important;
+        }
+
+        .af_commandButton.modern-btn.selected {
+            background-color: #0f172a !important;
+            box-shadow: 0 0 0 3px #93c5fd;
+        }
+    </af:resource>
+    <af:panelGroupLayout layout="vertical" id="pgl1" rendered="false">
+        <!-- Show value of 'i' -->
+        <af:outputText value="#{pageFlowScope.ProdStatesBean.i}" id="otI"/>
+        <!-- Iterate over stateList -->
+        <af:iterator value="#{pageFlowScope.ProdStatesBean.stateList}" var="item" id="it1">
+            <af:panelGroupLayout layout="horizontal" id="pgl2">
+                <!-- Assuming the keys are known: id, code, description -->
+                <af:outputText value="ID: #{item['ID']}" id="otId"/>
+                <af:spacer width="10"/>
+                <af:outputText value="Code: #{item['CODE']}" id="otCode"/>
+                <af:spacer width="10"/>
+                <af:outputText value="Desc: #{item['DESCRIPTION']}" id="otDesc"/>
+            </af:panelGroupLayout>
+        </af:iterator>
+    </af:panelGroupLayout>
+    <af:panelGroupLayout layout="horizontal"
+                         inlineStyle="display:flex; flex-wrap:wrap; gap:12px; padding:20px; background-color:#f0f2f5; border-radius:12px;"
+                         styleClass="AFStretchWidth">
+        <af:iterator var="item" value="#{pageFlowScope.ProdStatesBean.stateList}">
+            <af:commandButton text="#{item['CODE']}" id="btn#{item['ID']}" shortDesc="#{item['DESCRIPTION']}"
+                              styleClass="#{prodStatesBean.selectedId eq item['ID'] ? 'modern-btn selected' : 'modern-btn'}"
+                              actionListener="#{prodStatesBean.selectButton}" partialSubmit="true"
+                              clientComponent="true"/>
+        </af:iterator>
+    </af:panelGroupLayout>
+</ui:composition>

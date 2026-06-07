@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://xmlns.oracle.com/adfm/application" version="12.2.1.11.57" id="DataBindings"
+             SeparateXMLFiles="false" Package="view" ClientType="Generic">
+  <definitionFactories>
+    <factory nameSpace="http://xmlns.oracle.com/adf/controller/binding"
+             className="oracle.adf.controller.internal.binding.TaskFlowBindingDefFactoryImpl"/>
+    <dtfactory className="oracle.adf.controller.internal.dtrt.binding.BindingDTObjectFactory"/>
+  </definitionFactories>
+  <pageMap>
+    <page path="/AdminCpnl.jsf" usageId="view_AdminCpnlPageDef"/>
+    <page path="/MainJSFF.jsff" usageId="view_MainJSFFPageDef"/>
+    <page path="/RootPage.jsf" usageId="view_RootPagePageDef"/>
+    <page path="/RootJSff.jsff" usageId="view_RootJSffPageDef"/>
+    <page path="/SearchJSFF.jsff" usageId="view_SearchJSFFPageDef"/>
+    <page path="/DiagramJSFF.jsff" usageId="view_DiagramJSFFPageDef"/>
+  </pageMap>
+  <pageDefinitionUsages>
+    <page id="view_AdminCpnlPageDef" path="view.pageDefs.AdminCpnlPageDef"/>
+    <page id="view_MainJSFFPageDef" path="view.pageDefs.MainJSFFPageDef"/>
+    <page id="view_RootPagePageDef" path="view.pageDefs.RootPagePageDef"/>
+    <page id="view_RootJSffPageDef" path="view.pageDefs.RootJSffPageDef"/>
+    <page id="view_SearchJSFFPageDef" path="view.pageDefs.SearchJSFFPageDef"/>
+    <page id="view_DiagramJSFFPageDef" path="view.pageDefs.DiagramJSFFPageDef"/>
+  </pageDefinitionUsages>
+  <dataControlUsages>
+    <BC4JDataControl id="AppModuleDataControl" Package="model"
+                     FactoryClass="oracle.adf.model.bc4j.DataControlFactoryImpl" SupportsTransactions="true"
+                     SupportsFindMode="true" SupportsRangesize="true" SupportsResetState="true"
+                     SupportsSortCollection="true" Configuration="AppModuleLocal" syncMode="Immediate"
+                     xmlns="http://xmlns.oracle.com/adfm/datacontrol"/>
+  </dataControlUsages>
+</Application>

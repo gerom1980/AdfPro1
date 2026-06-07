@@ -1,0 +1,450 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:af="http://xmlns.oracle.com/adf/faces/rich"
+                xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:dvt="http://xmlns.oracle.com/dss/adf/faces">
+ <af:subform id="s71">
+       <af:panelBorderLayout id="pbl1">
+                <f:facet name="top"/>
+                <f:facet name="bottom">
+                    <!--<af:region value="#{bindings.MainTF1.regionModel}" id="r1"/>-->
+                </f:facet>
+                <f:facet name="start"/>
+                <af:panelFormLayout id="pfl1" >
+                    <af:inputText value="#{bindings.Id.inputValue}" label="#{bindings.Id.hints.label}"
+                                  required="#{bindings.Id.hints.mandatory}" columns="#{bindings.Id.hints.displayWidth}"
+                                  maximumLength="#{bindings.Id.hints.precision}"
+                                  shortDesc="#{bindings.Id.hints.tooltip}" id="it1">
+                        <f:validator binding="#{bindings.Id.validator}"/>
+                        <af:convertNumber groupingUsed="false" pattern="#{bindings.Id.format}"/>
+                    </af:inputText>
+                    <af:inputText value="#{bindings.FlowName.inputValue}" label="#{bindings.FlowName.hints.label}"
+                                  required="#{bindings.FlowName.hints.mandatory}"
+                                  columns="#{bindings.FlowName.hints.displayWidth}"
+                                  maximumLength="#{bindings.FlowName.hints.precision}"
+                                  shortDesc="#{bindings.FlowName.hints.tooltip}" id="it2">
+                        <f:validator binding="#{bindings.FlowName.validator}"/>
+                    </af:inputText>
+                    <af:inputText value="#{bindings.TableTarget.inputValue}" label="#{bindings.TableTarget.hints.label}"
+                                  required="#{bindings.TableTarget.hints.mandatory}"
+                                  columns="#{bindings.TableTarget.hints.displayWidth}"
+                                  maximumLength="#{bindings.TableTarget.hints.precision}"
+                                  shortDesc="#{bindings.TableTarget.hints.tooltip}" id="it3">
+                        <f:validator binding="#{bindings.TableTarget.validator}"/>
+                    </af:inputText>
+                    <af:inputText value="#{bindings.DeployAction.inputValue}"
+                                  label="#{bindings.DeployAction.hints.label}"
+                                  required="#{bindings.DeployAction.hints.mandatory}"
+                                  columns="#{bindings.DeployAction.hints.displayWidth}"
+                                  maximumLength="#{bindings.DeployAction.hints.precision}"
+                                  shortDesc="#{bindings.DeployAction.hints.tooltip}" id="it4">
+                        <f:validator binding="#{bindings.DeployAction.validator}"/>
+                        <af:convertNumber groupingUsed="false" pattern="#{bindings.DeployAction.format}"/>
+                    </af:inputText>
+                    <af:inputText value="#{bindings.FlowDescription.inputValue}"
+                                  label="#{bindings.FlowDescription.hints.label}"
+                                  required="#{bindings.FlowDescription.hints.mandatory}"
+                                  columns="#{bindings.FlowDescription.hints.displayWidth}"
+                                  maximumLength="#{bindings.FlowDescription.hints.precision}"
+                                  shortDesc="#{bindings.FlowDescription.hints.tooltip}" id="it5">
+                        <f:validator binding="#{bindings.FlowDescription.validator}"/>
+                    </af:inputText>
+                    <af:table value="#{bindings.PROD_CONFIGView1.collectionModel}" var="row"
+                              rows="#{bindings.PROD_CONFIGView1.rangeSize}"
+                              emptyText="#{bindings.PROD_CONFIGView1.viewable ? 'No data to display.' : 'Access Denied.'}"
+                              rowBandingInterval="0"
+                              selectedRowKeys="#{bindings.PROD_CONFIGView1.collectionModel.selectedRow}"
+                              selectionListener="#{bindings.PROD_CONFIGView1.collectionModel.makeCurrent}"
+                              fetchSize="#{bindings.PROD_CONFIGView1.rangeSize}" scrollPolicy="page" rowSelection="single"
+                              filterModel="#{bindings.PROD_CONFIGView1Query.queryDescriptor}" filterVisible="true"
+                              queryListener="#{bindings.PROD_CONFIGView1Query.processQuery}" varStatus="vs" id="t1"
+                              partialTriggers="::b1 ::b2 ::b3 ::b4 ::b6 ::b7 ::b8 ::b9 ::b10">
+                        <af:column sortProperty="#{bindings.PROD_CONFIGView1.hints.Id.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_CONFIGView1.hints.Id.label}" id="c1">
+                            <af:outputText value="#{row.Id}" shortDesc="#{bindings.PROD_CONFIGView1.hints.Id.tooltip}"
+                                           id="ot1">
+                                <af:convertNumber groupingUsed="false"
+                                                  pattern="#{bindings.PROD_CONFIGView1.hints.Id.format}"/>
+                            </af:outputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_CONFIGView1.hints.FlowName.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_CONFIGView1.hints.FlowName.label}"
+                                   id="c2">
+                            <af:outputText value="#{row.FlowName}"
+                                           shortDesc="#{bindings.PROD_CONFIGView1.hints.FlowName.tooltip}" id="ot2"/>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_CONFIGView1.hints.TableTarget.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_CONFIGView1.hints.TableTarget.label}"
+                                   id="c3">
+                            <af:outputText value="#{row.TableTarget}"
+                                           shortDesc="#{bindings.PROD_CONFIGView1.hints.TableTarget.tooltip}" id="ot3"/>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_CONFIGView1.hints.DeployAction.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_CONFIGView1.hints.DeployAction.label}"
+                                   id="c4">
+                            <af:outputText value="#{row.DeployAction}"
+                                           shortDesc="#{bindings.PROD_CONFIGView1.hints.DeployAction.tooltip}" id="ot4">
+                                <af:convertNumber groupingUsed="false"
+                                                  pattern="#{bindings.PROD_CONFIGView1.hints.DeployAction.format}"/>
+                            </af:outputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_CONFIGView1.hints.FlowDescription.name}"
+                                   filterable="true" sortable="true"
+                                   headerText="#{bindings.PROD_CONFIGView1.hints.FlowDescription.label}" id="c5">
+                            <af:outputText value="#{row.FlowDescription}"
+                                           shortDesc="#{bindings.PROD_CONFIGView1.hints.FlowDescription.tooltip}"
+                                           id="ot5"/>
+                        </af:column>
+                    </af:table>
+                    <af:panelGroupLayout layout="vertical" id="pgl1" inlineStyle="width:358px;">
+                        <af:panelGroupLayout layout="horizontal" id="pgl2">
+                            <af:button actionListener="#{bindings.First.execute}" text="First"
+                                       disabled="#{!bindings.First.enabled}" partialSubmit="true" id="b1"/>
+                            <af:button actionListener="#{bindings.Previous.execute}" text="Previous"
+                                       disabled="#{!bindings.Previous.enabled}" partialSubmit="true" id="b2"/>
+                            <af:button actionListener="#{bindings.Next.execute}" text="Next"
+                                       disabled="#{!bindings.Next.enabled}" partialSubmit="true" id="b3"/>
+                            <af:button actionListener="#{bindings.Last.execute}" text="Last"
+                                       disabled="#{!bindings.Last.enabled}" partialSubmit="true" id="b4"/>
+                            <af:button text="Submit" id="b5"/>
+                            <af:button actionListener="#{bindings.CreateInsert.execute}" text="CreateInsert"
+                                       disabled="#{!bindings.CreateInsert.enabled}" id="b6"/>
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>
+                    <af:table value="#{bindings.PROD_STATESView1.collectionModel}" var="row1"
+                              rows="#{bindings.PROD_STATESView1.rangeSize}"
+                              emptyText="#{bindings.PROD_STATESView1.viewable ? 'No data to display.' : 'Access Denied.'}"
+                              rowBandingInterval="0"  scrollPolicy="page"
+                              selectedRowKeys="#{bindings.PROD_STATESView1.collectionModel.selectedRow}"
+                              selectionListener="#{bindings.PROD_STATESView1.collectionModel.makeCurrent}"
+                              rowSelection="single" fetchSize="#{bindings.PROD_STATESView1.rangeSize}"
+                              filterModel="#{bindings.PROD_STATESView1Query.queryDescriptor}" filterVisible="true"
+                              queryListener="#{bindings.PROD_STATESView1Query.processQuery}" varStatus="vs" id="t2"
+                              partialTriggers="::b7">
+                        <af:column sortProperty="#{bindings.PROD_STATESView1.hints.Id.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_STATESView1.hints.Id.label}" id="c6">
+                            <af:inputText value="#{row1.bindings.Id.inputValue}"
+                                          label="#{bindings.PROD_STATESView1.hints.Id.label}"
+                                          required="#{bindings.PROD_STATESView1.hints.Id.mandatory}"
+                                          columns="#{bindings.PROD_STATESView1.hints.Id.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATESView1.hints.Id.precision}"
+                                          shortDesc="#{bindings.PROD_STATESView1.hints.Id.tooltip}" id="it6">
+                                <f:validator binding="#{row1.bindings.Id.validator}"/>
+                                <af:convertNumber groupingUsed="false"
+                                                  pattern="#{bindings.PROD_STATESView1.hints.Id.format}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATESView1.hints.ProdFlowId.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_STATESView1.hints.ProdFlowId.label}"
+                                   id="c7">
+                            <af:inputText value="#{row1.bindings.ProdFlowId.inputValue}"
+                                          label="#{bindings.PROD_STATESView1.hints.ProdFlowId.label}"
+                                          required="#{bindings.PROD_STATESView1.hints.ProdFlowId.mandatory}"
+                                          columns="#{bindings.PROD_STATESView1.hints.ProdFlowId.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATESView1.hints.ProdFlowId.precision}"
+                                          shortDesc="#{bindings.PROD_STATESView1.hints.ProdFlowId.tooltip}" id="it7">
+                                <f:validator binding="#{row1.bindings.ProdFlowId.validator}"/>
+                                <af:convertNumber groupingUsed="false"
+                                                  pattern="#{bindings.PROD_STATESView1.hints.ProdFlowId.format}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATESView1.hints.Code.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_STATESView1.hints.Code.label}" id="c8">
+                            <af:inputText value="#{row1.bindings.Code.inputValue}"
+                                          label="#{bindings.PROD_STATESView1.hints.Code.label}"
+                                          required="#{bindings.PROD_STATESView1.hints.Code.mandatory}"
+                                          columns="#{bindings.PROD_STATESView1.hints.Code.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATESView1.hints.Code.precision}"
+                                          shortDesc="#{bindings.PROD_STATESView1.hints.Code.tooltip}" id="it8">
+                                <f:validator binding="#{row1.bindings.Code.validator}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATESView1.hints.Description.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_STATESView1.hints.Description.label}"
+                                   id="c9">
+                            <af:inputText value="#{row1.bindings.Description.inputValue}"
+                                          label="#{bindings.PROD_STATESView1.hints.Description.label}"
+                                          required="#{bindings.PROD_STATESView1.hints.Description.mandatory}"
+                                          columns="#{bindings.PROD_STATESView1.hints.Description.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATESView1.hints.Description.precision}"
+                                          shortDesc="#{bindings.PROD_STATESView1.hints.Description.tooltip}" id="it9">
+                                <f:validator binding="#{row1.bindings.Description.validator}"/>
+                            </af:inputText>
+                        </af:column>
+                    <af:column   id="c10">
+                        <!--<af:selectBooleanCheckbox value="#{bindings.CheckVal.inputValue}"
+                                                  label="#{bindings.CheckVal.label}"
+                                                  shortDesc="#{bindings.CheckVal.hints.tooltip}" id="sbc2"/>-->
+                        <!--<af:forEach items="#{row1.DecisionsStates}" var="opt">
+                         <af:selectBooleanCheckbox value="#{opt.bindings.CheckVal.inputValue}" label="#{opt.Description1}" simple="true" id="sbc1" autoSubmit="true" immediate="true"
+                                                   valueChangeListener="#{pageFlowScope.actionBean.setVals}"></af:selectBooleanCheckbox></af:forEach>-->
+                       <af:iterator value="#{row1.DecisionsStates}" var="opt" id="i1">
+                         <af:selectBooleanCheckbox value="#{opt.bindings.CheckVal.inputValue}" label="#{opt.Description1}" id="sbc1"></af:selectBooleanCheckbox></af:iterator>
+                                                   
+                    </af:column>
+                </af:table>
+                <af:table value="#{bindings.DecisionsStates2.collectionModel}" var="row"
+                          rows="#{bindings.DecisionsStates2.rangeSize}"
+                          emptyText="#{bindings.DecisionsStates2.viewable ? 'No data to display.' : 'Access Denied.'}"
+                          rowBandingInterval="0"
+                          selectedRowKeys="#{bindings.DecisionsStates2.collectionModel.selectedRow}"
+                          selectionListener="#{bindings.DecisionsStates2.collectionModel.makeCurrent}"
+                          rowSelection="single" fetchSize="#{bindings.DecisionsStates2.rangeSize}" id="t4">
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.Id.label}" id="c19">
+                        <af:inputText value="#{row.bindings.Id.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.Id.label}"
+                                      required="#{bindings.DecisionsStates2.hints.Id.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.Id.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.Id.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.Id.tooltip}" id="it18">
+                            <f:validator binding="#{row.bindings.Id.validator}"/>
+                            <af:convertNumber groupingUsed="false"
+                                              pattern="#{bindings.DecisionsStates2.hints.Id.format}"/>
+                        </af:inputText>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.ProdFlowId.label}" id="c20">
+                        <af:inputText value="#{row.bindings.ProdFlowId.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.ProdFlowId.label}"
+                                      required="#{bindings.DecisionsStates2.hints.ProdFlowId.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.ProdFlowId.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.ProdFlowId.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.ProdFlowId.tooltip}" id="it19">
+                            <f:validator binding="#{row.bindings.ProdFlowId.validator}"/>
+                            <af:convertNumber groupingUsed="false"
+                                              pattern="#{bindings.DecisionsStates2.hints.ProdFlowId.format}"/>
+                        </af:inputText>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.Code.label}" id="c21">
+                        <af:inputText value="#{row.bindings.Code.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.Code.label}"
+                                      required="#{bindings.DecisionsStates2.hints.Code.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.Code.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.Code.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.Code.tooltip}" id="it20">
+                            <f:validator binding="#{row.bindings.Code.validator}"/>
+                        </af:inputText>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.Description.label}" id="c22">
+                        <af:inputText value="#{row.bindings.Description.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.Description.label}"
+                                      required="#{bindings.DecisionsStates2.hints.Description.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.Description.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.Description.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.Description.tooltip}" id="it21">
+                            <f:validator binding="#{row.bindings.Description.validator}"/>
+                        </af:inputText>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.Id1.label}" id="c23">
+                        <af:inputText value="#{row.bindings.Id1.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.Id1.label}"
+                                      required="#{bindings.DecisionsStates2.hints.Id1.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.Id1.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.Id1.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.Id1.tooltip}" id="it22">
+                            <f:validator binding="#{row.bindings.Id1.validator}"/>
+                            <af:convertNumber groupingUsed="false"
+                                              pattern="#{bindings.DecisionsStates2.hints.Id1.format}"/>
+                        </af:inputText>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.Description1.label}" id="c24">
+                        <af:inputText value="#{row.bindings.Description1.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.Description1.label}"
+                                      required="#{bindings.DecisionsStates2.hints.Description1.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.Description1.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.Description1.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.Description1.tooltip}" id="it23">
+                            <f:validator binding="#{row.bindings.Description1.validator}"/>
+                        </af:inputText>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.StateId.label}" id="c25">
+                        <af:inputText value="#{row.bindings.StateId.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.StateId.label}"
+                                      required="#{bindings.DecisionsStates2.hints.StateId.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.StateId.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.StateId.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.StateId.tooltip}" id="it24">
+                            <f:validator binding="#{row.bindings.StateId.validator}"/>
+                            <af:convertNumber groupingUsed="false"
+                                              pattern="#{bindings.DecisionsStates2.hints.StateId.format}"/>
+                        </af:inputText>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.DecisionCode.label}" id="c26">
+                        <af:inputText value="#{row.bindings.DecisionCode.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.DecisionCode.label}"
+                                      required="#{bindings.DecisionsStates2.hints.DecisionCode.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.DecisionCode.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.DecisionCode.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.DecisionCode.tooltip}" id="it25">
+                            <f:validator binding="#{row.bindings.DecisionCode.validator}"/>
+                            <af:convertNumber groupingUsed="false"
+                                              pattern="#{bindings.DecisionsStates2.hints.DecisionCode.format}"/>
+                        </af:inputText>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.CheckVal.label}" id="c27">
+                        <af:selectBooleanCheckbox value="#{row.bindings.CheckVal.inputValue}"
+                                                  label="#{row.bindings.CheckVal.label}" valueChangeListener="#{pageFlowScope.actionBean.setVals1}"
+                                                  shortDesc="#{bindings.DecisionsStates2.hints.CheckVal.tooltip}"
+                                                  id="sbc11"/>
+                    </af:column>
+                    <af:column headerText="#{bindings.DecisionsStates2.hints.StateIdParam.label}" id="c28">
+                        <af:inputText value="#{row.bindings.StateIdParam.inputValue}"
+                                      label="#{bindings.DecisionsStates2.hints.StateIdParam.label}"
+                                      required="#{bindings.DecisionsStates2.hints.StateIdParam.mandatory}"
+                                      columns="#{bindings.DecisionsStates2.hints.StateIdParam.displayWidth}"
+                                      maximumLength="#{bindings.DecisionsStates2.hints.StateIdParam.precision}"
+                                      shortDesc="#{bindings.DecisionsStates2.hints.StateIdParam.tooltip}" id="it26">
+                            <f:validator binding="#{row.bindings.StateIdParam.validator}"/>
+                            <af:convertNumber groupingUsed="false"
+                                              pattern="#{bindings.DecisionsStates2.hints.StateIdParam.format}"/>
+                        </af:inputText>
+                    </af:column>
+                </af:table>
+                <af:panelGroupLayout layout="vertical" id="pgl3" inlineStyle="width:358px;">
+                        <af:panelGroupLayout layout="horizontal" id="pgl4">
+                            <af:button actionListener="#{bindings.CreateInsert1.execute}" text="CreateInsert1"
+                                       disabled="#{!bindings.CreateInsert1.enabled}" id="b7"/>
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>
+                    <af:table value="#{bindings.PROD_STATE_DECISIONSView11.collectionModel}" var="row"
+                              rows="#{bindings.PROD_STATE_DECISIONSView11.rangeSize}"
+                              emptyText="#{bindings.PROD_STATE_DECISIONSView11.viewable ? 'No data to display.' : 'Access Denied.'}"
+                              rowBandingInterval="0"  scrollPolicy="page" 
+                              selectedRowKeys="#{bindings.PROD_STATE_DECISIONSView11.collectionModel.selectedRow}"
+                              selectionListener="#{bindings.PROD_STATE_DECISIONSView11.collectionModel.makeCurrent}"
+                              rowSelection="single" fetchSize="#{bindings.PROD_STATE_DECISIONSView11.rangeSize}"
+                              filterModel="#{bindings.PROD_STATE_DECISIONSView11Query.queryDescriptor}"
+                              filterVisible="true"
+                              queryListener="#{bindings.PROD_STATE_DECISIONSView11Query.processQuery}" varStatus="vs"
+                              id="t3" partialTriggers="::b8">
+                        <af:column sortProperty="#{bindings.PROD_STATE_DECISIONSView11.hints.Id.name}" filterable="true"
+                                   sortable="true" headerText="#{bindings.PROD_STATE_DECISIONSView11.hints.Id.label}"
+                                   id="c11">
+                            <af:inputText value="#{row.bindings.Id.inputValue}"
+                                          label="#{bindings.PROD_STATE_DECISIONSView11.hints.Id.label}"
+                                          required="#{bindings.PROD_STATE_DECISIONSView11.hints.Id.mandatory}"
+                                          columns="#{bindings.PROD_STATE_DECISIONSView11.hints.Id.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATE_DECISIONSView11.hints.Id.precision}"
+                                          shortDesc="#{bindings.PROD_STATE_DECISIONSView11.hints.Id.tooltip}" id="it10">
+                                <f:validator binding="#{row.bindings.Id.validator}"/>
+                                <af:convertNumber groupingUsed="false"
+                                                  pattern="#{bindings.PROD_STATE_DECISIONSView11.hints.Id.format}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATE_DECISIONSView11.hints.ProdFlowId.name}"
+                                   filterable="true" sortable="true"
+                                   headerText="#{bindings.PROD_STATE_DECISIONSView11.hints.ProdFlowId.label}" id="c12">
+                            <af:inputText value="#{row.bindings.ProdFlowId.inputValue}"
+                                          label="#{bindings.PROD_STATE_DECISIONSView11.hints.ProdFlowId.label}"
+                                          required="#{bindings.PROD_STATE_DECISIONSView11.hints.ProdFlowId.mandatory}"
+                                          columns="#{bindings.PROD_STATE_DECISIONSView11.hints.ProdFlowId.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATE_DECISIONSView11.hints.ProdFlowId.precision}"
+                                          shortDesc="#{bindings.PROD_STATE_DECISIONSView11.hints.ProdFlowId.tooltip}"
+                                          id="it11">
+                                <f:validator binding="#{row.bindings.ProdFlowId.validator}"/>
+                                <af:convertNumber groupingUsed="false"
+                                                  pattern="#{bindings.PROD_STATE_DECISIONSView11.hints.ProdFlowId.format}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATE_DECISIONSView11.hints.CodeState.name}"
+                                   filterable="true" sortable="true"
+                                   headerText="#{bindings.PROD_STATE_DECISIONSView11.hints.CodeState.label}" id="c13">
+                            <af:inputText value="#{row.bindings.CodeState.inputValue}"
+                                          label="#{bindings.PROD_STATE_DECISIONSView11.hints.CodeState.label}"
+                                          required="#{bindings.PROD_STATE_DECISIONSView11.hints.CodeState.mandatory}"
+                                          columns="#{bindings.PROD_STATE_DECISIONSView11.hints.CodeState.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATE_DECISIONSView11.hints.CodeState.precision}"
+                                          shortDesc="#{bindings.PROD_STATE_DECISIONSView11.hints.CodeState.tooltip}"
+                                          id="it12">
+                                <f:validator binding="#{row.bindings.CodeState.validator}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATE_DECISIONSView11.hints.NextState.name}"
+                                   filterable="true" sortable="true"
+                                   headerText="#{bindings.PROD_STATE_DECISIONSView11.hints.NextState.label}" id="c14">
+                            <af:inputText value="#{row.bindings.NextState.inputValue}"
+                                          label="#{bindings.PROD_STATE_DECISIONSView11.hints.NextState.label}"
+                                          required="#{bindings.PROD_STATE_DECISIONSView11.hints.NextState.mandatory}"
+                                          columns="#{bindings.PROD_STATE_DECISIONSView11.hints.NextState.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATE_DECISIONSView11.hints.NextState.precision}"
+                                          shortDesc="#{bindings.PROD_STATE_DECISIONSView11.hints.NextState.tooltip}"
+                                          id="it13">
+                                <f:validator binding="#{row.bindings.NextState.validator}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionCode.name}"
+                                   filterable="true" sortable="true"
+                                   headerText="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionCode.label}"
+                                   id="c15">
+                            <af:inputText value="#{row.bindings.DecisionCode.inputValue}"
+                                          label="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionCode.label}"
+                                          required="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionCode.mandatory}"
+                                          columns="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionCode.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionCode.precision}"
+                                          shortDesc="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionCode.tooltip}"
+                                          id="it14">
+                                <f:validator binding="#{row.bindings.DecisionCode.validator}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionDescription.name}"
+                                   filterable="true" sortable="true"
+                                   headerText="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionDescription.label}"
+                                   id="c16">
+                            <af:inputText value="#{row.bindings.DecisionDescription.inputValue}"
+                                          label="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionDescription.label}"
+                                          required="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionDescription.mandatory}"
+                                          columns="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionDescription.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionDescription.precision}"
+                                          shortDesc="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionDescription.tooltip}"
+                                          id="it15">
+                                <f:validator binding="#{row.bindings.DecisionDescription.validator}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionActionScript.name}"
+                                   sortable="true"
+                                   headerText="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionActionScript.label}"
+                                   filterable="true" id="c17">
+                            <af:inputText value="#{row.bindings.DecisionActionScript.inputValue}"
+                                          label="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionActionScript.label}"
+                                          required="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionActionScript.mandatory}"
+                                          columns="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionActionScript.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionActionScript.precision}"
+                                          shortDesc="#{bindings.PROD_STATE_DECISIONSView11.hints.DecisionActionScript.tooltip}"
+                                          id="it16">
+                                <f:validator binding="#{row.bindings.DecisionActionScript.validator}"/>
+                            </af:inputText>
+                        </af:column>
+                        <af:column sortProperty="#{bindings.PROD_STATE_DECISIONSView11.hints.StateId.name}"
+                                   filterable="true" sortable="true"
+                                   headerText="#{bindings.PROD_STATE_DECISIONSView11.hints.StateId.label}" id="c18">
+                            <af:inputText value="#{row.bindings.StateId.inputValue}"
+                                          label="#{bindings.PROD_STATE_DECISIONSView11.hints.StateId.label}"
+                                          required="#{bindings.PROD_STATE_DECISIONSView11.hints.StateId.mandatory}"
+                                          columns="#{bindings.PROD_STATE_DECISIONSView11.hints.StateId.displayWidth}"
+                                          maximumLength="#{bindings.PROD_STATE_DECISIONSView11.hints.StateId.precision}"
+                                          shortDesc="#{bindings.PROD_STATE_DECISIONSView11.hints.StateId.tooltip}"
+                                          id="it17">
+                                <f:validator binding="#{row.bindings.StateId.validator}"/>
+                                <af:convertNumber groupingUsed="false"
+                                                  pattern="#{bindings.PROD_STATE_DECISIONSView11.hints.StateId.format}"/>
+                            </af:inputText>
+                        </af:column>
+                    </af:table>
+                    <af:panelGroupLayout layout="vertical" id="pgl5" inlineStyle="width:358px;">
+                        <af:panelGroupLayout layout="horizontal" id="pgl6">
+                            <af:button actionListener="#{bindings.CreateInsert2.execute}" text="CreateInsert2"
+                                       disabled="#{!bindings.CreateInsert2.enabled}" id="b8"/>
+                            <af:button actionListener="#{prodStatesBean.saveAction}" text="Commit"
+                                       disabled="#{!bindings.Commit.enabled}" id="b9"/>
+                            <af:button   text="tr"  id="b11"/>
+                            <af:button actionListener="#{bindings.Rollback.execute}" text="Rollback"
+                                       disabled="#{!bindings.Rollback.enabled}" immediate="true" id="b10">
+                                <af:resetActionListener/>
+                            </af:button>
+                        </af:panelGroupLayout>
+                    </af:panelGroupLayout>
+                    <af:region value="#{bindings.MainTF1.regionModel}" id="r1" partialTriggers="::b11 ::b9"/>
+                </af:panelFormLayout>
+                <f:facet name="end"/>
+            </af:panelBorderLayout>
+      
+</af:subform>
+</ui:composition>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <task-flow-definition id="Root">
+    <default-activity>RootJSff</default-activity>
+    <managed-bean id="__1">
+      <managed-bean-name>prodStatesBean</managed-bean-name>
+      <managed-bean-class>prodStatesBean</managed-bean-class>
+      <managed-bean-scope>pageFlow</managed-bean-scope>
+    </managed-bean>
+    <managed-bean id="__2">
+      <managed-bean-name>actionBean</managed-bean-name>
+      <managed-bean-class>view.actionBean</managed-bean-class>
+      <managed-bean-scope>pageFlow</managed-bean-scope>
+    </managed-bean>
+    <view id="RootJSff">
+      <page>/RootJSff.jsff</page>
+    </view>
+    <use-page-fragments/>
+  </task-flow-definition>
+</adfc-config>
